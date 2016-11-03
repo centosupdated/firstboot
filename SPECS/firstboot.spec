@@ -3,29 +3,12 @@
 Summary: Initial system configuration utility
 Name: firstboot
 URL: http://fedoraproject.org/wiki/FirstBoot
-Version: 19.9
-Release: 10%{?dist}
+Version: 19.12
+Release: 1%{?dist}
 # This is a Red Hat maintained package which is specific to
 # our distribution.  Thus the source is only available from
 # within this srpm.
 Source0: %{name}-%{version}.tar.bz2
-
-# disable the systemd service once Firstboot is done
-Patch1: 0001-Disable-firstboot-graphical-service-at-the-end-10913.patch
-# fix exception handling
-Patch2: 0002-Fix-exception-handling-952633.patch
-# use "Done" instead of "Forward" of "Finish" on last module
-Patch3: 0003-Replace-Finish-with-Done-on-the-next-button-1107887.patch
-# correctly change the next-button label even for on multi-page module
-Patch4: 0004-Handle-next-button-naming-also-if-there-is-only-one-.patch
-# use smaller title text size so that it fits on the screen
-Patch5: 0005-Use-smaller-title-text-size-so-that-it-fits-on-the-s.patch
-# fix exception handler by adding a missing import
-Patch6: 0006-Fix-exception-handler-952633.patch
-# fix startup scripts for the s390
-Patch7: 0007-Fix-the-Firstboot-startup-scripts-for-the-s390-11806.patch
-# add a README
-Patch8: 0008-Add-a-README-1194155.patch
 
 License: GPLv2+
 Group: System Environment/Base
@@ -53,16 +36,6 @@ a series of steps that allows for easier configuration of the machine.
 
 %prep
 %setup -q
-
-# apply patches
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
 
 %build
 
@@ -119,6 +92,20 @@ fi
 
 
 %changelog
+* Fri Jun 17 2016 Martin Kolman <mkolman@redhat.com> 19.12-1
+- Update the po files (#1273359) (mkolman@redhat.com)
+  Related: rhbz#1273359
+
+* Fri Apr 15 2016 Martin Kolman <mkolman@redhat.com> 19.11-1
+- Update the po & pot files (#1273359) (mkolman@redhat.com)
+  Related: rhbz#1273359
+
+* Mon Feb 08 2016 Martin Kolman <mkolman@redhat.com> 19.10-1
+- Switch from Transifex to Zanata (#1273359) (mkolman@redhat.com)
+  Related: rhbz#1273359
+- Update translations (#1273359) (mkolman@redhat.com)
+  Resolves: rhbz#1273359
+
 * Wed Jun 17 2015 Martin Kolman <mkolman@redhat.com> 19.9-10
 - Make sure the README file is properly installed (#1194155) (mkolman)
   Resolves: rhbz#1194155
